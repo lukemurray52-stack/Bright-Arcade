@@ -513,6 +513,23 @@ body.nr-mp-join #setupScreen .nr-mp-panel h3{font-size:clamp(2rem,4vw,3.2rem)}
 #nrJoinPanelHost .nr-mp-panel>h3{display:none}
 #nrJoinPanelHost .nr-mp-lobby{padding:14px 0}
 @media(max-width:540px){.nr-join-screen{padding:16px 9px 40px}.nr-join-heading h2{font-size:2.5rem}}
+</style><style id="baNumberFullscreenCSS">
+#raceScreen .ba-fs-button{position:absolute;z-index:36;right:10px;bottom:10px;width:42px;height:42px;display:grid;place-items:center;background:#082b4fea;color:white;border:1px solid #fff9;border-radius:12px;box-shadow:0 5px 16px #001b3855;cursor:pointer;touch-action:manipulation}
+#raceScreen .ba-fs-button:hover,#raceScreen .ba-fs-button:focus-visible{background:#1179cc;outline:2px solid #fff;outline-offset:2px}
+.ba-fs-button .ba-fs-exit{display:none}body.ba-game-fullscreen .ba-fs-button .ba-fs-enter{display:none}body.ba-game-fullscreen .ba-fs-button .ba-fs-exit{display:block}
+body.ba-game-fullscreen{margin:0!important;padding:0!important;overflow:hidden!important;background:#07172b!important}
+body.ba-game-fullscreen .side-menu,body.ba-game-fullscreen .header{display:none!important}
+body.ba-game-fullscreen .game{position:fixed!important;inset:0!important;z-index:60;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;overflow:auto!important;margin:0!important;padding:8px 10px!important;background:#07172b!important}
+body.ba-game-fullscreen .game>.main-card{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.ba-game-fullscreen #raceScreen{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body.ba-game-fullscreen #raceScreen .race-shell{width:100%!important;max-width:none!important;display:flex!important;flex-direction:column!important;margin:0 auto!important;align-items:stretch!important;padding:0!important}
+body.ba-game-fullscreen #raceScreen .canvas-wrap{width:min(100%,calc((100dvh - 165px) * 16 / 9))!important;margin:0 auto!important;border-radius:10px!important}
+body.ba-game-fullscreen #raceScreen .drive-ui{width:min(100%,850px)!important;margin:7px auto 3px!important;gap:4px!important}
+body.ba-game-fullscreen #raceScreen .race-actions{margin:6px auto!important}
+body.ba-game-fullscreen #raceScreen .drive-note{font-size:clamp(9px,1vw,12px)!important}
+body.ba-game-fullscreen #raceScreen .drive-btn{height:42px!important;min-height:38px!important}
+body.ba-game-fullscreen #resultScreen{max-width:1000px;margin:0 auto}
+@media(max-width:650px){body.ba-game-fullscreen .game{padding:5px!important}body.ba-game-fullscreen #raceScreen .canvas-wrap{width:min(100%,calc((100dvh - 210px) * 16 / 9))!important}body.ba-game-fullscreen #raceScreen .drive-btn{height:40px!important}#raceScreen .ba-fs-button{width:38px;height:38px;bottom:6px;right:6px}}
 </style></head>
 <body class="nr-intro-open">
 <div class="sky-clouds" aria-hidden="true"><div class="cloud one"></div><div class="cloud two"></div><div class="cloud three"></div><div class="cloud four"></div><div class="cloud five"></div></div>
@@ -590,6 +607,7 @@ body.nr-mp-join #setupScreen .nr-mp-panel h3{font-size:clamp(2rem,4vw,3.2rem)}
     <div class="gate-track" id="gateTrack" aria-label="Question progress"></div>
     <div class="canvas-wrap" id="canvasWrap">
       <canvas id="raceCanvas" width="1280" height="720"></canvas>
+      <button id="numberFullscreenToggle" class="ba-fs-button" type="button" aria-label="Enter fullscreen" aria-pressed="false" title="Enter fullscreen"><svg class="ba-fs-enter" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg><svg class="ba-fs-exit" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg></button>
       <div class="race-question-hud waiting" id="questionHud"><span class="prompt">Next answer gate</span><span class="equation" id="equationText">Get ready!</span></div>
       <div class="race-feedback" id="raceFeedback"></div>
       <div class="start-overlay" id="startOverlay"><div class="start-lights"><div class="lights"><span class="lamp red" id="redLamp"></span><span class="lamp yellow" id="yellowLamp"></span><span class="lamp green" id="greenLamp"></span></div><div class="start-label" id="startLabel">READY</div></div></div>
@@ -2317,6 +2335,42 @@ player=makeCar(0,1,0,52,selectedCar);cars=[player];
  window.NumberRaceMultiplayer={getStatus:()=>({mode,joined,code,host,players:Object.keys(room?.players||{}).length,status:room?.status||'idle',cars:room?.settings?.carAssignments||{},finishOrder:sharedFinishers().map(p=>p.name),loaded:room?.settings?.raceRoster?.filter(p=>room.players?.[p.uid]?.loadedFor===room.settings?.raceId).length||0,scheduledStart:room?.startAt||null}),_testPrepared:allRacersPrepared,_testAssignments:calculateAssignments,_testStandings:(roster,states)=>roster.map(p=>({...p,at:Number(states[p.uid]?.finishedAt),finished:states[p.uid]?.finished===true})).filter(p=>p.finished&&Number.isFinite(p.at)&&p.at>0).sort((a,b)=>a.at-b.at||a.uid.localeCompare(b.uid))};
 })();
 
+</script>
+<script id="baNumberFullscreenScript">
+(function(){
+ const button=document.getElementById('numberFullscreenToggle'),raceScreen=document.getElementById('raceScreen'),root=document.documentElement;
+ let fallback=false,requested=false;
+ const native=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ function refresh(){
+  const active=native()||fallback;
+  document.body.classList.toggle('ba-game-fullscreen',active);
+  button.setAttribute('aria-pressed',String(active));
+  button.setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');button.title=active?'Exit fullscreen':'Enter fullscreen';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(typeof resizeCanvas==='function')resizeCanvas();
+   window.dispatchEvent(new Event('resize'));
+  }));
+ }
+ async function exit(){
+  fallback=false;requested=false;
+  try{if(native()){if(document.exitFullscreen)await document.exitFullscreen();else document.webkitExitFullscreen?.();}}catch(e){console.warn(e)}
+  refresh();
+ }
+ button.addEventListener('click',async()=>{
+  if(native()||fallback){await exit();return;}
+  requested=true;
+  try{const fn=root.requestFullscreen||root.webkitRequestFullscreen;if(!fn)throw Error('Fullscreen API unavailable');await fn.call(root);}
+  catch(e){fallback=true;}
+  refresh();
+ });
+ document.addEventListener('fullscreenchange',()=>{if(!native())requested=false;refresh()});
+ document.addEventListener('webkitfullscreenchange',()=>{if(!native())requested=false;refresh()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fallback)exit();},true);
+ // Leave fullscreen automatically when a race finishes or returns to settings:
+ // the toggle itself is on the race screen and must never disappear while locked.
+ new MutationObserver(()=>{if(!raceScreen.classList.contains('active')&&requested)exit();}).observe(raceScreen,{attributes:true,attributeFilter:['class']});
+ refresh();
+})();
 </script>
 </body>
 </html>
