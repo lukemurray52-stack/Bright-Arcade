@@ -963,7 +963,22 @@ header,.main-card{position:relative;z-index:1;}
 @keyframes monster-pop{0%{opacity:1;transform:scale(1) rotate(0deg)}45%{opacity:1;transform:scale(1.22) rotate(8deg)}100%{opacity:0;transform:scale(.05) rotate(32deg)}}
 @media(prefers-reduced-motion:reduce){.monster-card-figure,.monster-arm,.monster-eyes i{animation:none}.monster-battle.monster-defeated .monster-card-figure{animation:none;opacity:0}}
 </style>
-</head>
+<style id="baMazeFullscreenCSS">
+.ba-fs-button{position:absolute;right:12px;bottom:12px;z-index:60;width:42px;height:42px;display:grid;place-items:center;background:#0b294ce8;border:1px solid #ffffffaa;border-radius:12px;color:white;box-shadow:0 5px 16px #0007;cursor:pointer;touch-action:manipulation}
+.ba-fs-button:hover,.ba-fs-button:focus-visible{background:#146bbd;outline:2px solid white;outline-offset:2px}
+.ba-fs-button .ba-fs-exit{display:none}body.ba-game-fullscreen .ba-fs-button .ba-fs-enter{display:none}body.ba-game-fullscreen .ba-fs-button .ba-fs-exit{display:block}
+body.ba-game-fullscreen{margin:0!important;padding:0!important;overflow:hidden!important;background:#061526!important}
+body.ba-game-fullscreen .side-menu,body.ba-game-fullscreen .game>header,body.ba-game-fullscreen .toolbar,body.ba-game-fullscreen .game-sidebar,body.ba-game-fullscreen .messagebar{display:none!important}
+body.ba-game-fullscreen .game{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body.ba-game-fullscreen .main-card{border:0!important;border-radius:0!important;margin:0!important;padding:0!important;box-shadow:none!important;background:transparent!important}
+body.ba-game-fullscreen .play-layout{display:block!important;grid-template-columns:1fr!important;padding:0!important;margin:0!important;background:transparent!important}
+body.ba-game-fullscreen .canvas-column,body.ba-game-fullscreen .canvas-card{width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important}
+body.ba-game-fullscreen #maze3dViewport{width:100%!important;height:100%!important;border-radius:0!important}
+body.ba-game-fullscreen #gameCanvas,body.ba-game-fullscreen #mazeWebglCanvas{width:100%!important;height:100%!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important}
+body.ba-game-fullscreen #miniMapCompact{top:12px!important;right:12px!important;width:clamp(96px,14vw,150px)!important;z-index:5}
+body.ba-game-fullscreen .fps-touch-hud{left:10px!important;bottom:10px!important}
+@media(max-width:650px){.ba-fs-button{right:8px;bottom:8px}}
+</style></head>
 <body>
 <div class="sky-clouds" aria-hidden="true">
   <div class="cloud one"></div>
@@ -1151,6 +1166,10 @@ header,.main-card{position:relative;z-index:1;}
   <canvas id="mazeWebglCanvas" class="maze3d-canvas" aria-label="First-person 3D maze scene"></canvas>
   <div class="maze3d-view-badge" aria-hidden="true"><span class="maze3d-dot"></span>3D EXPLORER</div>
   <div class="maze3d-crosshair" aria-hidden="true"><i></i><i></i></div>
+<button id="mazeFullscreenToggle" class="ba-fs-button" type="button" aria-label="Enter fullscreen" aria-pressed="false" title="Enter fullscreen">
+<svg class="ba-fs-enter" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
+<svg class="ba-fs-exit" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
+</button>
 </div><canvas id="miniMapCompact" width="260" height="260" aria-label="Compact maze map"></canvas><div class="fps-touch-hud" aria-label="Touch movement controls"><button class="arrow blank" type="button" tabindex="-1">·</button><button class="arrow" data-move="up" type="button" aria-label="Walk forward">▲</button><button class="arrow blank" type="button" tabindex="-1">·</button><button class="arrow" data-move="left" type="button" aria-label="Turn left">↶</button><button class="arrow" data-move="down" type="button" aria-label="Walk backwards">▼</button><button class="arrow" data-move="right" type="button" aria-label="Turn right">↷</button></div></div><div class="messagebar" id="message">Defeat every monster by spelling its word to unlock the exit door. Then escape!</div></section>
 <aside class="game-sidebar"><section class="panel"><h3>Maze Progress</h3><div class="stats-grid"><div class="stat"><span>Defeated</span><b id="wordsStat">0 / 4</b></div><div class="stat"><span>Time</span><b id="timeStat">0:00</b></div><div class="stat"><span>Score</span><b id="scoreStat">1000</b></div></div><div class="words-list" id="wordsList"></div></section><section class="panel fps-minimap-panel"><h3>Explorer Map</h3><div class="fps-minimap-box"><canvas id="miniMapCanvas" width="260" height="260" aria-label="Maze minimap showing corridors, undefeated monsters and player direction"></canvas><div class="fps-map-toggles" role="group" aria-label="Map location markers">
   <button id="mapWordsToggle" class="fps-map-toggle active" type="button" aria-pressed="true" aria-controls="miniMapCanvas" title="Show or hide undefeated monster locations on the map"><span class="fps-marker-icon word-dot monster-dot" aria-hidden="true"></span><span class="toggle-title">Monster locations</span><span class="toggle-state">ON</span></button>
@@ -1715,5 +1734,32 @@ try{
  }
 }catch(error){console.warn('Maze Escape: falling back to classic first-person renderer.',error);window.__mazeRenderer=null;}
 requestAnimationFrame(animationFrame);
+</script>
+<script id="baMazeFullscreenScript">
+(function(){
+ const b=document.getElementById('mazeFullscreenToggle'),root=document.documentElement;
+ let fallback=false;
+ const native=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ function sync(){
+  const active=native()||fallback;
+  document.body.classList.toggle('ba-game-fullscreen',active);
+  b.setAttribute('aria-pressed',String(active));b.setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');b.title=active?'Exit fullscreen':'Enter fullscreen';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>window.dispatchEvent(new Event('resize'))));
+ }
+ b.addEventListener('click',async()=>{
+  if(native()){
+   try{if(document.exitFullscreen)await document.exitFullscreen();else document.webkitExitFullscreen?.();}catch(e){console.warn(e)}
+  }else if(fallback){fallback=false;}
+  else{
+   try{const fn=root.requestFullscreen||root.webkitRequestFullscreen;if(!fn)throw Error('Not supported');await fn.call(root);}
+   catch(e){fallback=true;}
+  }
+  sync();
+ });
+ document.addEventListener('fullscreenchange',sync);
+ document.addEventListener('webkitfullscreenchange',sync);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fallback){fallback=false;sync();}},true);
+ sync();
+})();
 </script>
 </body></html>
