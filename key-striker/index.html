@@ -687,6 +687,10 @@ html, body {max-width:100%;overflow-x:hidden;}
 @media(max-width:750px){.ks-hero-player{right:15%;height:96%;bottom:3%;max-width:85%;}}
 </style>
 <style id="baKeyFullscreenCSS">
+/* Keep the sound control in the top-right; fullscreen is a separate bottom-right control. */
+.stage #keyFullscreenToggle{position:absolute!important;right:12px!important;bottom:12px!important;top:auto!important;left:auto!important;z-index:65!important}
+body.ba-game-fullscreen .stage #keyFullscreenToggle{position:fixed!important;right:14px!important;bottom:14px!important;top:auto!important;left:auto!important;z-index:1050!important}
+@media(max-width:620px){.stage #keyFullscreenToggle{right:8px!important;bottom:8px!important}body.ba-game-fullscreen .stage #keyFullscreenToggle{right:8px!important;bottom:8px!important}}
 #keyFullscreenToggle{display:grid;place-items:center;width:42px;height:41px;padding:7px;color:#fff;border:2px solid #ffffff99;cursor:pointer;touch-action:manipulation}
 #keyFullscreenToggle:hover,#keyFullscreenToggle:focus-visible{background:#1766c1;outline:2px solid white;outline-offset:2px}
 #keyFullscreenToggle .ba-fs-exit{display:none}body.ba-game-fullscreen #keyFullscreenToggle .ba-fs-enter{display:none}body.ba-game-fullscreen #keyFullscreenToggle .ba-fs-exit{display:block}
@@ -3171,6 +3175,10 @@ setTimeout(()=>{if(!ready){$('#loadingOverlay').style.display='none';ready=true;
 </script>
 <script id="baKeyFullscreenScript">
 (function(){
+  // Separate fullscreen from the top-right sound-button group.
+  const fullscreenControl=document.getElementById("keyFullscreenToggle");
+  const gameStage=fullscreenControl?.closest(".stage");
+  if(gameStage)gameStage.appendChild(fullscreenControl);
  const button=document.getElementById('keyFullscreenToggle'),root=document.documentElement;
  let fallback=false;const native=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
  function sync(){
