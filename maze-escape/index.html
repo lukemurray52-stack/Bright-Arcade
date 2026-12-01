@@ -975,8 +975,22 @@ body.ba-game-fullscreen .play-layout{display:block!important;grid-template-colum
 body.ba-game-fullscreen .canvas-column,body.ba-game-fullscreen .canvas-card{width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important}
 body.ba-game-fullscreen #maze3dViewport{width:100%!important;height:100%!important;border-radius:0!important}
 body.ba-game-fullscreen #gameCanvas,body.ba-game-fullscreen #mazeWebglCanvas{width:100%!important;height:100%!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important}
-body.ba-game-fullscreen #miniMapCompact{top:12px!important;right:12px!important;width:clamp(96px,14vw,150px)!important;z-index:5}
-body.ba-game-fullscreen .fps-touch-hud{left:10px!important;bottom:10px!important}
+/* Fullscreen HUD: reuse the live compact minimap on every screen size. */
+body.ba-game-fullscreen .canvas-card{position:relative!important}
+body.ba-game-fullscreen #miniMapCompact{
+ display:block!important;position:absolute!important;
+ left:clamp(12px,2vw,24px)!important;bottom:clamp(12px,2vw,24px)!important;
+ right:auto!important;top:auto!important;
+ width:clamp(132px,16vw,200px)!important;height:auto!important;
+ aspect-ratio:1!important;border:2px solid rgba(191,235,255,.86)!important;
+ border-radius:14px!important;background:#102b47!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.45)!important;
+ opacity:.92!important;pointer-events:none!important;z-index:10!important;
+}
+body.ba-game-fullscreen .fps-touch-hud{left:auto!important;right:12px!important;bottom:64px!important}
+@media(max-width:650px){
+ body.ba-game-fullscreen #miniMapCompact{left:10px!important;bottom:10px!important;width:clamp(108px,28vw,145px)!important;border-radius:11px!important}
+}
 @media(max-width:650px){.ba-fs-button{right:8px;bottom:8px}}
 </style></head>
 <body>
