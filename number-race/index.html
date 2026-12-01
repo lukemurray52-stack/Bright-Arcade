@@ -514,23 +514,56 @@ body.nr-mp-join #setupScreen .nr-mp-panel h3{font-size:clamp(2rem,4vw,3.2rem)}
 #nrJoinPanelHost .nr-mp-lobby{padding:14px 0}
 @media(max-width:540px){.nr-join-screen{padding:16px 9px 40px}.nr-join-heading h2{font-size:2.5rem}}
 </style><style id="baNumberFullscreenCSS">
-#raceScreen .ba-fs-button{position:absolute;z-index:36;right:10px;bottom:10px;width:42px;height:42px;display:grid;place-items:center;background:#082b4fea;color:white;border:1px solid #fff9;border-radius:12px;box-shadow:0 5px 16px #001b3855;cursor:pointer;touch-action:manipulation}
+#raceScreen .ba-fs-button{position:absolute;z-index:36;right:12px;bottom:12px;width:42px;height:42px;display:grid;place-items:center;background:#082b4fea;color:white;border:1px solid #fff9;border-radius:12px;box-shadow:0 5px 16px #001b3855;cursor:pointer;touch-action:manipulation}
 #raceScreen .ba-fs-button:hover,#raceScreen .ba-fs-button:focus-visible{background:#1179cc;outline:2px solid #fff;outline-offset:2px}
-.ba-fs-button .ba-fs-exit{display:none}body.ba-game-fullscreen .ba-fs-button .ba-fs-enter{display:none}body.ba-game-fullscreen .ba-fs-button .ba-fs-exit{display:block}
+.ba-fs-button .ba-fs-exit{display:none}
+body.ba-game-fullscreen .ba-fs-button .ba-fs-enter{display:none}
+body.ba-game-fullscreen .ba-fs-button .ba-fs-exit{display:block}
 body.ba-game-fullscreen{margin:0!important;padding:0!important;overflow:hidden!important;background:#07172b!important}
 body.ba-game-fullscreen .side-menu,body.ba-game-fullscreen .header{display:none!important}
-body.ba-game-fullscreen .game{position:fixed!important;inset:0!important;z-index:60;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;overflow:auto!important;margin:0!important;padding:8px 10px!important;background:#07172b!important}
-body.ba-game-fullscreen .game>.main-card{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-body.ba-game-fullscreen #raceScreen{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
-body.ba-game-fullscreen #raceScreen .race-shell{width:100%!important;max-width:none!important;display:flex!important;flex-direction:column!important;margin:0 auto!important;align-items:stretch!important;padding:0!important}
-body.ba-game-fullscreen #raceScreen .canvas-wrap{width:min(100%,calc((100dvh - 165px) * 16 / 9))!important;margin:0 auto!important;border-radius:10px!important}
-body.ba-game-fullscreen #raceScreen .drive-ui{width:min(100%,850px)!important;margin:7px auto 3px!important;gap:4px!important}
-body.ba-game-fullscreen #raceScreen .race-actions{margin:6px auto!important}
-body.ba-game-fullscreen #raceScreen .drive-note{font-size:clamp(9px,1vw,12px)!important}
-body.ba-game-fullscreen #raceScreen .drive-btn{height:42px!important;min-height:38px!important}
-body.ba-game-fullscreen #resultScreen{max-width:1000px;margin:0 auto}
-@media(max-width:650px){body.ba-game-fullscreen .game{padding:5px!important}body.ba-game-fullscreen #raceScreen .canvas-wrap{width:min(100%,calc((100dvh - 210px) * 16 / 9))!important}body.ba-game-fullscreen #raceScreen .drive-btn{height:40px!important}#raceScreen .ba-fs-button{width:38px;height:38px;bottom:6px;right:6px}}
-</style></head>
+/* Override the normal racing page's :has() width and padding constraints. */
+body.ba-game-fullscreen:has(#raceScreen.active) .game,
+body.ba-game-fullscreen .game{position:fixed!important;inset:0!important;z-index:60;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;overflow:hidden!important;margin:0!important;padding:0!important;background:#07172b!important}
+body.ba-game-fullscreen .game>.main-card{width:100%!important;max-width:none!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.ba-game-fullscreen #raceScreen{position:relative!important;width:100%!important;max-width:none!important;height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important}
+body.ba-game-fullscreen #raceScreen .race-shell{position:relative!important;width:100%!important;max-width:none!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;border:0!important}
+body.ba-game-fullscreen #raceScreen .canvas-wrap{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+ aspect-ratio:auto!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;overflow:hidden!important;
+}
+body.ba-game-fullscreen #raceScreen #nrCircuit3D,
+body.ba-game-fullscreen #raceScreen #raceCanvas,
+body.ba-game-fullscreen #raceScreen #nrCircuitOverlay{
+ display:block;width:100%!important;height:100%!important;max-width:none!important;
+ aspect-ratio:auto!important;border:0!important;border-radius:0!important;
+}
+body.ba-game-fullscreen #raceScreen .drive-note,
+body.ba-game-fullscreen #raceScreen .race-actions{display:none!important}
+body.ba-game-fullscreen #raceScreen .drive-ui{margin:0!important;padding:0!important}
+/* The entire race remains visible as an overlay, including touch controls. */
+body.ba-game-fullscreen #raceScreen .nr-controls-overlay{bottom:clamp(102px,17%,160px)!important}
+body.ba-game-fullscreen #raceScreen .hud-row{top:16px}
+body.ba-game-fullscreen #raceScreen .gate-track{bottom:17px}
+body.ba-game-fullscreen #raceScreen .nr-dashboard{bottom:16px}
+body.ba-game-fullscreen #raceScreen .ba-fs-button{right:14px;bottom:14px}
+@media(max-width:650px){
+ body.ba-game-fullscreen #raceScreen .hud-row{top:6px}
+ body.ba-game-fullscreen #raceScreen .drive-ui{
+  position:absolute!important;bottom:54px!important;left:7px!important;right:7px!important;
+  width:auto!important;z-index:30!important;display:block!important;pointer-events:none!important;
+ }
+ body.ba-game-fullscreen #raceScreen .drive-ui .nr-controls-overlay{
+  position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;
+  width:100%!important;margin:0!important;padding:6px!important;
+  background:rgba(9,37,62,.45)!important;border:0!important;border-radius:12px!important;
+  pointer-events:auto!important;
+ }
+ body.ba-game-fullscreen #raceScreen .nr-controls-overlay .drive-btn{height:40px!important}
+ body.ba-game-fullscreen #raceScreen .ba-fs-button{right:8px;bottom:8px;width:38px;height:38px}
+}
+</head>
 <body class="nr-intro-open">
 <div class="sky-clouds" aria-hidden="true"><div class="cloud one"></div><div class="cloud two"></div><div class="cloud three"></div><div class="cloud four"></div><div class="cloud five"></div></div>
 
