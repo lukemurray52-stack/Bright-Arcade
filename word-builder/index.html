@@ -1850,6 +1850,12 @@ body:not(.wb-in-setup) .main-card::before{height:7px}.game .stats .stat{backgrou
 @media(max-width:700px){.spotlight-cat-hero img{max-width:min(100%,470px);max-height:34vh}}
 
 </style>
+<style id="baSafeDesktopExpansion">
+/* BA desktop panel expansion — outer containers only; preserve gameplay dimensions. */
+@media (min-width:1200px){
+.game{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}
+}
+</style>
 </head>
 
 <body class="wb-intro-open wb-in-setup">
