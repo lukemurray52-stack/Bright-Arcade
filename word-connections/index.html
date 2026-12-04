@@ -398,6 +398,10 @@ body.wc-intro-active .sky,body.wc-intro-active .game{display:none!important}
 @media(prefers-reduced-motion:reduce){.wc-link-sculpture,.wc-cloud{animation:none!important}}
 
 </style>
+<style id="baSafeDesktopExpansion">
+/* BA desktop panel expansion — outer containers only; preserve gameplay dimensions. */
+@media(min-width:1200px){.game{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}}
+</style>
 </head>
 <body class="wc-intro-active">
 <section id="wcSpotlight" class="wc-spotlight" aria-label="Word Connections opening screen">
