@@ -472,6 +472,11 @@ body, button, input, select, .screen, .card, .choice, .swatch, .primary, .small-
 @media(max-width:640px){.gc-intro-heading span,.gc-intro-heading strong{font-size:clamp(5.3rem,22vw,8rem)}.gc-intro-content{min-height:auto;padding-top:28px}.gc-intro-play{font-size:1.12rem}.gc-intro-art{min-height:230px}.gc-clash-sculpture{width:min(500px,100%)}.choice{font-size:1rem!important}.card h2{font-size:1.1rem!important}}
 
 </style>
+<style id="baSafeDesktopExpansion">
+/* BA desktop panel expansion — outer containers only; preserve gameplay dimensions. */
+@media(min-width:1200px){main{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}
+.menu-view,.screen{max-width:1160px!important}}
+</style>
 </head>
 <body class="intro-active">
 <div class="sky-background" aria-hidden="true">
