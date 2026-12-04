@@ -876,6 +876,14 @@ body.wd-setup-open .game,body.wd-setup-open .side-menu{visibility:hidden}
 @media(max-width:700px){.wd-intro .wd-yellow-btn{min-height:64px!important;width:min(320px,88vw)!important;font-size:1.14rem!important;padding:13px 21px!important}}
 
 </style>
+<style id="baSafeDesktopExpansion">
+/* BA desktop panel expansion — outer containers only; preserve gameplay dimensions. */
+@media (min-width:1200px){
+.game{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}
+.wd-setup-layer .wd-setup-shell{width:min(1280px,100%)!important;max-width:1280px!important}
+.wd-setup-layer .choice-grid{max-width:960px!important}
+}
+</style>
 </head>
 <body class="wd-intro-open">
 
