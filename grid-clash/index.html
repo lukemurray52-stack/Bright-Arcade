@@ -477,6 +477,15 @@ body, button, input, select, .screen, .card, .choice, .swatch, .primary, .small-
 @media(min-width:1200px){main{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}
 .menu-view,.screen{max-width:1160px!important}}
 </style>
+<style id="baViewportHeightFit">
+/* Reclaim desktop vertical whitespace only; retain scrolling when content needs it. */
+@media (min-width:1200px) and (max-height:900px) and (min-height:650px){
+main{padding-top:8px!important;padding-bottom:12px!important}
+main>header,main>.header{margin-bottom:8px!important}
+main .screen{padding-top:clamp(10px,1.5vh,18px)!important;padding-bottom:clamp(10px,1.5vh,18px)!important}
+
+}
+</style>
 </head>
 <body class="intro-active">
 <div class="sky-background" aria-hidden="true">
