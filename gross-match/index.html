@@ -495,6 +495,15 @@ body.spotlight-open .side-menu,body.spotlight-open .game{visibility:hidden}
 .game{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}
 }
 </style>
+<style id="baViewportHeightFit">
+/* Reclaim desktop vertical whitespace only; retain scrolling when content needs it. */
+@media (min-width:1200px) and (max-height:900px) and (min-height:650px){
+.game{padding-top:8px!important;padding-bottom:12px!important}
+.game>header,.game>.header{margin-bottom:8px!important}
+.game .card{padding-top:clamp(10px,1.5vh,18px)!important;padding-bottom:clamp(10px,1.5vh,18px)!important}
+
+}
+</style>
 </head>
 <body class="spotlight-open">
 <div class="sky-background" aria-hidden="true"><div class="cloud one"></div><div class="cloud two"></div><div class="cloud three"></div><div class="cloud four"></div><div class="cloud five"></div><div class="cloud six"></div><div class="cloud seven"></div><div class="cloud eight"></div><div class="cloud nine"></div></div>
