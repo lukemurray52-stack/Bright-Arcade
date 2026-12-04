@@ -1964,6 +1964,35 @@ h1.speed-title{
 
 }
 </style>
+<style id="baSpeedTyperActualViewportFit">
+/* Height-aware gameplay layout: fit the full on-screen keyboard into a desktop viewport.
+   On very short windows retain natural scrolling rather than hiding controls. */
+@media (min-width:1100px) and (min-height:620px) and (max-height:940px){
+  body:has(#gameScreen.active){padding-top:4px!important;padding-bottom:4px!important}
+  .game:has(#gameScreen.active){padding-top:0!important;padding-bottom:0!important}
+  .game:has(#gameScreen.active) header{margin-bottom:8px!important}
+  .game:has(#gameScreen.active) .speed-title .title-letter{font-size:clamp(2.9rem,7.6vh,4.5rem)!important}
+  .game:has(#gameScreen.active) .speed-title .emoji-pop{font-size:clamp(2rem,5.8vh,3rem)!important}
+  .game:has(#gameScreen.active) .subtitle{margin-top:5px!important;padding:4px 12px!important;font-size:.86rem!important}
+  .game:has(#gameScreen.active) .main-card{padding:clamp(9px,1.5vh,15px) 18px!important}
+  #gameScreen .stats{gap:9px!important;margin:2px 0 9px!important}
+  #gameScreen .stat{min-height:clamp(62px,8.6vh,78px)!important;padding:7px 10px!important;border-radius:16px!important}
+  #gameScreen .stat-label{margin-bottom:1px!important}
+  #gameScreen .stat-value{font-size:1.25rem!important}
+  #gameScreen .time-toggle{margin-top:2px!important;min-height:23px!important;padding:2px 8px!important}
+  #gameScreen .word-card{margin:0 0 7px!important;padding:clamp(12px,1.9vh,18px) 20px!important;border-radius:21px!important}
+  #gameScreen .target-word{font-size:clamp(3.2rem,8.5vh,5.1rem)!important;line-height:1!important;margin:0 0 9px!important}
+  #gameScreen #typingInput{min-height:clamp(50px,6.4vh,57px)!important;padding:7px 16px!important;font-size:1.65rem!important}
+  #gameScreen .progress-wrap{height:11px!important;margin:10px auto 0!important}
+  #gameScreen .actions{margin:8px 0 11px!important}
+  #gameScreen .secondary{min-height:37px!important;padding:0 16px!important}
+  #gameScreen .keyboard{padding:9px 13px 10px!important;border-radius:20px!important}
+  #gameScreen .key-row{gap:6px!important;margin-bottom:6px!important}
+  #gameScreen .key{height:clamp(32px,4.5vh,40px)!important;border-radius:9px!important;font-size:.85rem!important}
+  #gameScreen .key.space{height:clamp(30px,4vh,37px)!important}
+  #gameScreen .key-row:last-child{margin-bottom:0!important}
+}
+</style>
 </head>
 <body>
 
