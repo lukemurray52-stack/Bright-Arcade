@@ -280,6 +280,10 @@ body.fp-intro-active .sky,body.fp-intro-active .app{display:none!important}
 @media(max-width:380px), (max-height:680px){.fp-intro-art{max-height:28vh}.fp-fruit-hero{max-height:25vh}}
 
 </style>
+<style id="baSafeDesktopExpansion">
+/* BA desktop panel expansion — outer containers only; preserve gameplay dimensions. */
+@media(min-width:1200px){.app{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}}
+</style>
 </head>
 <body class="fp-intro-active">
 <div class="sky"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>
