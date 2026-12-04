@@ -412,6 +412,12 @@ body:not(.hundred-intro-active) .card:before{height:6px}
 @media(max-height:660px) and (min-width:721px){.hundred-display-title{margin-bottom:14px}.hundred-intro-copy .hundred-play{min-height:60px}.hundred-intro-art{aspect-ratio:1.45}}
 
 </style>
+<style id="baSafeDesktopExpansion">
+/* BA desktop panel expansion — outer containers only; preserve gameplay dimensions. */
+@media (min-width:1200px){
+.game{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}
+}
+</style>
 </head>
 <body class="hundred-intro-active">
 <!-- Bright Arcade Spotlight — Floating 3D Playfulness; intentionally minimal opening -->
