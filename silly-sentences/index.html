@@ -1240,6 +1240,12 @@ textarea{
 @media(max-width:670px){.spotlight-silly-illustration{max-height:35vh;width:min(100%,450px)}}
 
 </style>
+<style id="baSafeDesktopExpansion">
+/* BA desktop panel expansion — outer containers only; preserve gameplay dimensions. */
+@media (min-width:1200px){
+.game{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}
+}
+</style>
 </head>
 <body class="ss-opening">
 <section class="ss-spotlight" id="sillySpotlight" aria-label="Silly Sentences opening screen">
