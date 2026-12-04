@@ -884,6 +884,15 @@ body.wd-setup-open .game,body.wd-setup-open .side-menu{visibility:hidden}
 .wd-setup-layer .choice-grid{max-width:960px!important}
 }
 </style>
+<style id="baViewportHeightFit">
+/* Desktop height-fit: reclaim unused vertical spacing, never crop interactive content. */
+@media (min-width:1200px) and (max-height:900px) and (min-height:650px){
+.game{padding-top:8px!important;padding-bottom:12px!important}
+.game>header,.game>.header{margin-bottom:8px!important}
+.game .main-card{padding-top:clamp(10px,1.5vh,18px)!important;padding-bottom:clamp(10px,1.5vh,18px)!important}
+.wd-setup-layer{padding-top:10px!important;padding-bottom:10px!important}.wd-setup-shell{padding-bottom:12px!important}.wd-setup-head{margin:8px 0!important}.wd-setup-content{padding:5px 0 8px!important;min-height:0!important}.wd-setup-layer .choice-btn{min-height:clamp(125px,19vh,180px)!important}.wd-setup-layer .choice-grid{margin:10px auto 6px!important}
+}
+</style>
 </head>
 <body class="wd-intro-open">
 
