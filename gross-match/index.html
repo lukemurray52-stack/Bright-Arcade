@@ -489,6 +489,12 @@ body.spotlight-open .side-menu,body.spotlight-open .game{visibility:hidden}
 
 
 </style>
+<style id="baSafeDesktopExpansion">
+/* BA desktop panel expansion — outer containers only; preserve gameplay dimensions. */
+@media (min-width:1200px){
+.game{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}
+}
+</style>
 </head>
 <body class="spotlight-open">
 <div class="sky-background" aria-hidden="true"><div class="cloud one"></div><div class="cloud two"></div><div class="cloud three"></div><div class="cloud four"></div><div class="cloud five"></div><div class="cloud six"></div><div class="cloud seven"></div><div class="cloud eight"></div><div class="cloud nine"></div></div>
