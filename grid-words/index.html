@@ -1352,6 +1352,15 @@ body.gw-intro-open .gw-setup-screen{display:none!important}
 .game{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}
 }
 </style>
+<style id="baViewportHeightFit">
+/* Desktop height-fit: reclaim unused vertical spacing, never crop interactive content. */
+@media (min-width:1200px) and (max-height:900px) and (min-height:650px){
+.game{padding-top:8px!important;padding-bottom:12px!important}
+.game>header,.game>.header{margin-bottom:8px!important}
+.game .main-card{padding-top:clamp(10px,1.5vh,18px)!important;padding-bottom:clamp(10px,1.5vh,18px)!important}
+
+}
+</style>
 </head>
 
 <body class="gw-intro-open">
