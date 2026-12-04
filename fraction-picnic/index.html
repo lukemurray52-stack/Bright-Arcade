@@ -284,6 +284,15 @@ body.fp-intro-active .sky,body.fp-intro-active .app{display:none!important}
 /* BA desktop panel expansion — outer containers only; preserve gameplay dimensions. */
 @media(min-width:1200px){.app{width:min(1380px,calc(100% - 235px))!important;max-width:1380px!important}}
 </style>
+<style id="baViewportHeightFit">
+/* Reclaim desktop vertical whitespace only; retain scrolling when content needs it. */
+@media (min-width:1200px) and (max-height:900px) and (min-height:650px){
+.app{padding-top:8px!important;padding-bottom:12px!important}
+.app>header,.app>.header{margin-bottom:8px!important}
+.app .card{padding-top:clamp(10px,1.5vh,18px)!important;padding-bottom:clamp(10px,1.5vh,18px)!important}
+.game-card{min-height:min(560px,72vh)!important}.game-card .left{padding-top:14px!important;padding-bottom:14px!important}
+}
+</style>
 </head>
 <body class="fp-intro-active">
 <div class="sky"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>
